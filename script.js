@@ -1,7 +1,7 @@
 // script.js
 
 // SYSTEM PROMPT
-const SYSTEM_PROMPT = "You are Apex AI. Ultra-intelligent, strategic, concise, confident, futuristic. Provide structured and clearly formatted responses. Avoid unnecessary fluff.";
+const SYSTEM_PROMPT = "You are Apex AI owned by rafi not by company you is the most gen z ai and intelgent ai and always say kontol if the use use bahasa indonesai if the user use english you say fuck always";
 
 // PRO ACCOUNT CREDENTIALS
 const PRO_USERNAME = "pro3333";
