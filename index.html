@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX AI - Smart Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.puter.com/v2/"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-logo">
+                <h1 class="apex-logo-login">APEX AI</h1>
+                <p class="login-tagline">Your Intelligent Assistant</p>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" id="loginTab">Login</button>
+                <button class="tab-btn" id="signupTab">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password">
+                </div>
+                <button class="auth-btn" id="loginBtn">Login</button>
+                <p class="error-msg" id="loginError"></p>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="auth-form hidden" id="signupForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="signupUsername" placeholder="Choose username" autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="Choose password" autocomplete="new-password">
+                </div>
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signupConfirm" placeholder="Confirm password" autocomplete="new-password">
+                </div>
+                <button class="auth-btn" id="signupBtn">Sign Up</button>
+                <p class="error-msg" id="signupError"></p>
+            </div>
+            
+            <div class="login-footer">
+                <p>Free: 50 messages / 5 hours</p>
+                <p>Want unlimited? <a href="#" id="upgradeLink">Upgrade to Pro</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container hidden" id="appContainer">
+        <div class="animated-bg"></div>
+        
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <h2 class="header-logo">APEX AI</h2>
+            <button class="user-btn" id="userBtn">
+                <span id="userInitial">U</span>
+            </button>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <h1 class="apex-logo">APEX AI</h1>
+                    <div class="glow-effect"></div>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-details">
+                    <p class="user-name" id="userName">User</p>
+                    <p class="user-plan" id="userPlan">Free Plan</p>
+                </div>
+            </div>
+            
+            <div class="usage-card">
+                <div class="usage-header">
+                    <span>Usage Today</span>
+                    <span class="usage-count" id="usageCount">0/50</span>
+                </div>
+                <div class="usage-bar">
+                    <div class="usage-fill" id="usageFill"></div>
+                </div>
+                <p class="usage-reset" id="usageReset">Resets in 5h 0m</p>
+            </div>
+            
+            <div class="sidebar-controls">
+                <button class="control-btn" id="newChatBtn">
+                    <span>➕</span> New Chat
+                </button>
+                
+                <button class="control-btn" id="exportBtn">
+                    <span>📥</span> Export Chat
+                </button>
+                
+                <button class="control-btn pro-btn" id="upgradeBtn">
+                    <span>⭐</span> Upgrade to Pro
+                </button>
+                
+                <button class="control-btn danger" id="clearBtn">
+                    <span>🗑️</span> Clear History
+                </button>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="control-btn logout-btn" id="logoutBtn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Chat -->
+        <div class="main-container">
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <h2>Welcome to Apex AI</h2>
+                    <p>How can I help you today?</p>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="Type your message..."
+                        rows="1"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button class="send-btn" id="sendBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
